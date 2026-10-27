@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Study Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cloud Study Tracker</h1>
+            <p>Organize your courses, assignments, and study goals.</p>
+        </header>
+
+        <section class="card">
+            <h2>Add a Study Task</h2>
+
+            <form action="/add" method="POST">
+                <label for="task">Task Name</label>
+                <input type="text" id="task" name="task"
+                       placeholder="e.g., Complete AWS Assignment" required>
+
+                <label for="course">Course</label>
+                <input type="text" id="course" name="course"
+                       placeholder="e.g., Cloud Computing" required>
+
+                <label for="due_date">Due Date</label>
+                <input type="date" id="due_date" name="due_date" required>
+
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>My Study Tasks</h2>
+
+            {% if tasks %}
+                <div class="task-list">
+                    {% for task in tasks %}
+                    <div class="task-item">
+                        <div>
+                            <h3>{{ task.name }}</h3>
+                            <p>Course: {{ task.course }}</p>
+                            <p>Due: {{ task.due_date }}</p>
+                            <p>Status:
+                                {% if task.completed %}
+                                    Completed
+                                {% else %}
+                                    Pending
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="task-actions">
+                            {% if not task.completed %}
+                            <form action="/complete/{{ task.task_id }}" method="POST">
+                                <button type="submit" class="complete-btn">
+                                    Complete
+                                </button>
+                            </form>
+                            {% endif %}
+
+                           <form action="/delete/{{ task.task_id }}" method="POST">
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No tasks yet. Add your first study task above!</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
