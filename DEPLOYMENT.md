@@ -21,7 +21,7 @@ The deployment uses:
 
 **Local development environment:** Ubuntu 22.04 LTS through WSL2
 
-**EC2 operating system:** Ubuntu (exact release to be verified).
+**EC2 operating system:** Ubuntu 24.04.5 LTS (Noble Numbat).
 
 This is an educational deployment using HTTP and restricted network access. It is not intended for production use.
 
